@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial COD Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .checkout-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-option:hover {
+            background-color: #f9f9f9;
+        }
+        /* Removed blue shade styling for selection */
+        .payment-option.selected {
+            /* border-color: #007bff; */
+            /* background-color: #e6f2ff; */
+        }
+        .payment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .payment-header input[type="radio"] {
+            margin-right: 10px;
+        }
+        .payment-breakdown {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+            display: none; /* Hidden by default */
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        .payment-breakdown.active {
+            display: block;
+        }
+        .breakdown-line {
+            display: flex;
+            align-items: center;
+        }
+        .breakdown-line span {
+            margin-left: 8px;
+        }
+        .icon {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+        .apple-pay-button {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .apple-pay-button:hover {
+            background-color: #333;
+        }
+        .apple-pay-logo {
+            height: 18px;
+            margin-left: 8px;
+            /* In a real implementation, this would be an SVG or image */
+            background-color: #fff;
+            border-radius: 3px;
+            padding: 2px 4px;
+            color: #000;
+            font-size: 14px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <h2>Payment method</h2>
+
+    <!-- Existing Payment Option 1 (Mada Card) -->
+    <label class="payment-option" for="mada-card">
+        <div class="payment-header">
+            <input type="radio" id="mada-card" name="payment-method" value="mada" onclick="hideBreakdown()">
+            <span>Mada Card</span>
+        </div>
+    </label>
+
+    <!-- Existing Payment Option 2 (Credit Card) -->
+    <label class="payment-option" for="credit-card">
+        <div class="payment-header">
+            <input type="radio" id="credit-card" name="payment-method" value="credit" onclick="hideBreakdown()">
+            <span>Credit Card</span>
+        </div>
+    </label>
+
+    <!-- New Payment Option: Partial Cash On Delivery -->
+    <label class="payment-option" for="partial-cod" id="partial-cod-option">
+        <div class="payment-header">
+            <input type="radio" id="partial-cod" name="payment-method" value="partial-cod" onclick="toggleBreakdown()">
+            <strong>Partial Cash On Delivery</strong>
+        </div>
+        
+        <div class="payment-breakdown" id="cod-breakdown">
+            <div class="breakdown-line">
+                <span class="icon">💳</span>
+                <span>You pay now: <strong>40.25 SAR</strong> (Shipping only)</span>
+            </div>
+            <div class="breakdown-line">
+                <span class="icon">💵</span>
+                <span>You pay on delivery: <strong>199 SAR</strong></span>
+            </div>
+
+            <!-- New Apple Pay Button -->
+            <button class="apple-pay-button">
+                Pay 40.25 SAR with <span class="apple-pay-logo">Pay</span>
+            </button>
+        </div>
+    </label>
+
+</div>
+
+<script>
+    const partialCodOption = document.getElementById('partial-cod-option');
+    const partialCodRadio = document.getElementById('partial-cod');
+    const codBreakdown = document.getElementById('cod-breakdown');
+    const allOptions = document.querySelectorAll('.payment-option');
+
+    function updateSelection(selectedOption) {
+        allOptions.forEach(option => {
+            option.classList.remove('selected');
+        });
+        selectedOption.classList.add('selected');
+    }
+
+    function toggleBreakdown() {
+        // Update selection class for styling
+        updateSelection(partialCodOption);
+
+        // Toggle the breakdown visibility
+        codBreakdown.classList.add('active');
+
+        // Ensure other breakdowns are hidden (if any were implemented)
+        // For this demo, we only manage the COD breakdown
+    }
+
+    function hideBreakdown() {
+        // Find the selected option and update its class
+        const selectedRadio = document.querySelector('input[name="payment-method"]:checked');
+        if (selectedRadio) {
+            const selectedOption = selectedRadio.closest('.payment-option');
+            updateSelection(selectedOption);
+        }
+
+        // Hide the COD breakdown
+        codBreakdown.classList.remove('active');
+    }
+
+    // Initial setup: Add click listeners to the labels to handle selection and breakdown toggle
+    allOptions.forEach(option => {
+        option.addEventListener('click', function(event) {
+            const radio = option.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+                if (radio.id === 'partial-cod') {
+                    toggleBreakdown();
+                } else {
+                    hideBreakdown();
+                }
+            }
+        });
+    });
+
+    // Handle initial state if one is pre-selected (optional, but good practice)
+    // If 'partial-cod' is checked on load, show the breakdown
+    if (partialCodRadio.checked) {
+        toggleBreakdown();
+    } else {
+        // Select the first option by default if none is selected
+        const firstRadio = document.querySelector('input[name="payment-method"]');
+        if (firstRadio && !document.querySelector('input[name="payment-method"]:checked')) {
+            firstRadio.checked = true;
+            updateSelection(firstRadio.closest('.payment-option'));
+        }
+    }
+</script>
+
+</body>
+</html>
