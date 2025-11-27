@@ -223,10 +223,18 @@
 
     <div class="section-title">Customer price</div>
     <div class="radio-group">
-        <div class="radio-option" id="flat-rate-option">
-            <input type="radio" id="flat-rate" name="customer-price" value="flat">
-            <label for="flat-rate">Flat rate</label>
-            <p>Fixed price for the customer, extra cost on the merchant. </div>
+	        <div class="radio-option" id="flat-rate-option">
+	            <input type="radio" id="flat-rate" name="customer-price" value="flat">
+	            <label for="flat-rate">Flat rate</label>
+	            <p>Fixed price for the customer, extra cost on the merchant.</p>
+	        </div>
+	        <div class="radio-option selected" id="weight-based-option">
+	            <input type="radio" id="weight-based" name="customer-price" value="weight" checked>
+	            <label for="weight-based">Weight-based pricing</label>
+	            <p>Customer charged by order weight.</p>
+	        </div>
+
+    </div>
 
     <div class="section-title">Shipping price</div>
     
@@ -236,29 +244,29 @@
         <small style="font-size: 0.8em; color: #666; display: block; margin-top: 5px;">Default base rate is ﷼ 25</small>
     </div>
 
-    <!-- Pricing Details Grid (Dynamically shown based on selected radio) -->
+	    <!-- Pricing Details Grid (Dynamically shown based on selected radio) -->
 	    <div class="pricing-details" id="pricing-details">
 
-	        <!-- Flat Rate Pricing Column (Hidden by default) -->
-	        <div class="pricing-column" id="flat-rate-column" style="display: none;">
-	            <h4>Flat Rate Details</h4>
-	            <div class="input-field">
-	                <label for="flat-base-price">Base price</label>
-	                <div class="input-row">
-	                    <input type="number" id="flat-base-price" value="">
-	                    <span>﷼</span>
-	                </div>
-	                <small>Required</small>
-	            </div>
-	            <div class="input-field">
-	                <label for="flat-extra-charge">Extra charge</label>
-	                <div class="input-row">
-	                    <input type="number" id="flat-extra-charge" value="">
-	                    <span>﷼</span>
-	                </div>
-	                <small>Required</small>
-	            </div>
-	        </div>
+        <!-- Flat Rate Pricing Column (Hidden by default) -->
+        <div class="pricing-column" id="flat-rate-column" style="display: none;">
+            <h4>Flat Rate Details</h4>
+            <div class="input-field">
+                <label for="flat-base-price">Base price</label>
+                <div class="input-row">
+                    <input type="number" id="flat-base-price" value="">
+                    <span>﷼</span>
+                </div>
+                <small>Required</small>
+            </div>
+            <div class="input-field">
+                <label for="flat-extra-charge">Extra charge</label>
+                <div class="input-row">
+                    <input type="number" id="flat-extra-charge" value="">
+                    <span>﷼</span>
+                </div>
+                <small>Required</small>
+            </div>
+        </div>
 
         <!-- Weight-based Pricing Column (Hidden by default) -->
         <div class="pricing-column" id="weight-based-column" style="display: none;">
