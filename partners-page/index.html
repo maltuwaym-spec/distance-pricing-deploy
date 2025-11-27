@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zid Partners Demo - شركاء الشحن</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        
+        :root {
+            --zid-purple: #3A006E;
+            --zid-green: #4CAF50;
+            --zid-light-purple: #5A189A;
+            --zid-text: #333;
+            --zid-light-text: #666;
+            --zid-background: #f8f8f8;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fff;
+            color: var(--zid-text);
+            margin: 0;
+            padding: 20px;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--zid-purple);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .partner-card {
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            height: 200px;
+            background-color: var(--zid-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--zid-purple);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--zid-light-text);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-button {
+            display: inline-block;
+            background-color: var(--zid-light-purple);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: background-color 0.3s;
+            align-self: flex-end;
+        }
+
+        .card-button:hover {
+            background-color: var(--zid-purple);
+        }
+
+        /* Custom style for the new shipping card to use the generated image */
+        .shipping-card .card-image {
+            background-color: var(--zid-purple);
+            padding: 20px; /* Add padding to make the image fit nicely */
+        }
+        .shipping-card .card-image img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>عندك خدمة؟ عندنا الخير</h2>
+        <p style="text-align: center; margin-bottom: 50px; font-size: 1.1rem; color: var(--zid-light-text);">
+            استغل قدراتك وزيد دخلك مع كل تاجر وله يستفيد من خدماتك
+        </p>
+
+        <div class="partners-grid">
+            <!-- Existing Section 1: Developers -->
+            <div class="partner-card">
+                <div class="card-image" style="background-color: #5A189A;">
+                    <!-- Placeholder for image/illustration -->
+                    <img src="https://via.placeholder.com/300x200/5A189A/FFFFFF?text=Developers+Image" alt="Developers">
+                </div>
+                <div class="card-content">
+                    <h3>المطورون</h3>
+                    <p>آلاف المتاجر تحتاج بصمتك في تطوير مواقعهم وتطبيقاتهم. أوصل لعملائك بسهولة. طور حلولك التقنية بكل احترافية. فريق دعم متواجد لخدمتك 24/7.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+
+            <!-- Existing Section 2: Content Creators -->
+            <div class="partner-card">
+                <div class="card-image" style="background-color: #5A189A;">
+                    <!-- Placeholder for image/illustration -->
+                    <img src="https://via.placeholder.com/300x200/5A189A/FFFFFF?text=Content+Creators+Image" alt="Content Creators">
+                </div>
+                <div class="card-content">
+                    <h3>صناع المحتوى</h3>
+                    <p>اصنع الفارق لعملائك من التجار وارفع جودة المحتوى. اصنع المحتوى الإعلاني وساهم في إدارة حملاتهم. تواصل بسهولة مع التجار داخل زد. أدوات وحلول لتسهيل عليك توصيل خدمتك بأفضل جودة للتاجر.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+
+            <!-- Existing Section 3: Designers and Creatives -->
+            <div class="partner-card">
+                <div class="card-image" style="background-color: #5A189A;">
+                    <!-- Placeholder for image/illustration -->
+                    <img src="https://via.placeholder.com/300x200/5A189A/FFFFFF?text=Designers+Image" alt="Designers and Creatives">
+                </div>
+                <div class="card-content">
+                    <h3>المصممون والمبدعون</h3>
+                    <p>بحر من الأعمال بانتظار لمستك الفنية. صمم واجهات المتاجر (الثيمات) بسهولة مع حلولنا المبتكرة. قدم خدمات لا نهائية من التصميم بكل أنواعه لعملائك. زد أرباحك بالوصول السريع لعملائك المستهدفين.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+
+            <!-- Existing Section 4: Photographers and Producers -->
+            <div class="partner-card">
+                <div class="card-image" style="background-color: #5A189A;">
+                    <!-- Placeholder for image/illustration -->
+                    <img src="https://via.placeholder.com/300x200/5A189A/FFFFFF?text=Photographers+Image" alt="Photographers and Producers">
+                </div>
+                <div class="card-content">
+                    <h3>للمصورين والمنتجين</h3>
+                    <p>زيد خبرتك وخطوت مسيرتك بالتعامل مع أكبر الأعمال. زد دخلك والوصول لقاعدة أكبر من العملاء. مرونة في عرض أسعارك للعميل. تنوع بأحجام الأعمال المستفيدة من خدمتك.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+
+            <!-- Existing Section 5: Affiliate Program -->
+            <div class="partner-card">
+                <div class="card-image" style="background-color: #5A189A;">
+                    <!-- Placeholder for image/illustration -->
+                    <img src="https://via.placeholder.com/300x200/5A189A/FFFFFF?text=Affiliate+Image" alt="Affiliate Program">
+                </div>
+                <div class="card-content">
+                    <h3>التسويق بالعمولة</h3>
+                    <p>كن شريكنا التسويقي واحصل على 30% عمولة عن كل اشتراك. اربح حتى 3,600 ريال لكل تاجر بدون حدود. عرف التجار بمنصة تقرر مستقبل التجارة في السعودية. راقب نتائجك مباشرة من لوحة التحكم.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+
+            <!-- NEW Section 6: Shipping Partners -->
+            <div class="partner-card shipping-card">
+                <div class="card-image">
+                    <img src="shipping_partner_image.png" alt="Shipping Partner">
+                </div>
+                <div class="card-content">
+                    <h3>شركاء الشحن</h3>
+                    <p>كن شريك شحن و وفر تطبيقك لآلاف المتاجر.</p>
+                    <a href="#" class="card-button">ابدأ الآن</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
