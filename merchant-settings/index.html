@@ -226,19 +226,7 @@
         <div class="radio-option" id="flat-rate-option">
             <input type="radio" id="flat-rate" name="customer-price" value="flat">
             <label for="flat-rate">Flat rate</label>
-            <p>Fixed price for the customer, extra cost on the merchant.</p>
-        </div>
-        <div class="radio-option" id="weight-based-option">
-            <input type="radio" id="weight-based" name="customer-price" value="weight">
-            <label for="weight-based">Weight-based pricing</label>
-            <p>Customer charged by order weight.</p>
-        </div>
-        <div class="radio-option selected" id="distance-based-option">
-            <input type="radio" id="distance-based" name="customer-price" value="distance" checked>
-            <label for="distance-based">Distance-based pricing</label>
-            <p>Customer charged by delivery distance (km).</p>
-        </div>
-    </div>
+            <p>Fixed price for the customer, extra cost on the merchant. </div>
 
     <div class="section-title">Shipping price</div>
     
@@ -249,69 +237,28 @@
     </div>
 
     <!-- Pricing Details Grid (Dynamically shown based on selected radio) -->
-    <div class="pricing-details" id="pricing-details">
-        <!-- Distance-based Pricing Column (Default Selected) -->
-        <div class="pricing-column" id="distance-pricing-column">
-            <h4>Distance-based Pricing Details</h4>
-            
-            <div class="input-field">
-                <label for="distance-base-price">Base price</label>
-                <div class="input-row">
-                    <input type="number" id="distance-base-price" value="25">
-                    <span>﷼</span>
-                </div>
-                <small>Price starts from ﷼ 25 for the first 15 km</small>
-            </div>
-            <small style="color: red; margin-top: 10px; display: block;">The maximum distance allowed is 25km</small>
+	    <div class="pricing-details" id="pricing-details">
 
-            <div class="input-field">
-                <label for="distance-base-km">Base distance</label>
-                <div class="input-row">
-                    <input type="number" id="distance-base-km" value="15">
-                    <span>KM</span>
-                </div>
-                <small>Distance covered by the base price</small>
-            </div>
-
-            <div class="input-field">
-                <label for="distance-extra-charge">Extra charge</label>
-                <div class="input-row">
-                    <input type="number" id="distance-extra-charge" value="2">
-                    <span>﷼</span>
-                </div>
-                <small>Extra charge for each additional distance unit</small>
-            </div>
-            
-            <div class="input-field">
-                <label for="distance-extra-unit">Additional distance unit</label>
-                <div class="input-row">
-                    <input type="number" id="distance-extra-unit" value="5">
-                    <span>KM</span>
-                </div>
-                <small>e.g., 5 KM</small>
-            </div>
-        </div>
-
-        <!-- Flat Rate Pricing Column (Hidden by default) -->
-        <div class="pricing-column" id="flat-rate-column" style="display: none;">
-            <h4>Flat Rate Details</h4>
-            <div class="input-field">
-                <label for="flat-base-price">Base price</label>
-                <div class="input-row">
-                    <input type="number" id="flat-base-price" value="">
-                    <span>﷼</span>
-                </div>
-                <small>Required</small>
-            </div>
-            <div class="input-field">
-                <label for="flat-extra-charge">Extra charge</label>
-                <div class="input-row">
-                    <input type="number" id="flat-extra-charge" value="">
-                    <span>﷼</span>
-                </div>
-                <small>Required</small>
-            </div>
-        </div>
+	        <!-- Flat Rate Pricing Column (Hidden by default) -->
+	        <div class="pricing-column" id="flat-rate-column" style="display: none;">
+	            <h4>Flat Rate Details</h4>
+	            <div class="input-field">
+	                <label for="flat-base-price">Base price</label>
+	                <div class="input-row">
+	                    <input type="number" id="flat-base-price" value="">
+	                    <span>﷼</span>
+	                </div>
+	                <small>Required</small>
+	            </div>
+	            <div class="input-field">
+	                <label for="flat-extra-charge">Extra charge</label>
+	                <div class="input-row">
+	                    <input type="number" id="flat-extra-charge" value="">
+	                    <span>﷼</span>
+	                </div>
+	                <small>Required</small>
+	            </div>
+	        </div>
 
         <!-- Weight-based Pricing Column (Hidden by default) -->
         <div class="pricing-column" id="weight-based-column" style="display: none;">
