@@ -184,6 +184,25 @@
             padding: 15px;
             border-bottom: 1px solid var(--zid-border);
             align-items: center;
+            font-size: 0.9rem;
+            color: var(--zid-light-text); /* Use lighter color for data rows */
+            transition: background-color 0.1s;
+        }
+
+        .table-row:hover {
+            background-color: #fafafa;
+        }
+
+        .table-row > div {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr 1fr 1fr 1fr 1fr;
+            padding: 15px;
+            border-bottom: 1px solid var(--zid-border);
+            align-items: center;
         }
 
         .table-row:last-child {
