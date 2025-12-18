@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Tracking Analytics Demo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        
+        :root {
+            --zid-purple: #3A006E;
+            --zid-light-purple: #5A189A;
+            --zid-green: #4CAF50;
+            --zid-red: #E53935;
+            --zid-yellow: #FFC107;
+            --zid-text: #333;
+            --zid-light-text: #666;
+            --zid-background: #f8f8f8;
+            --zid-card-bg: #fff;
+            --zid-border: #eee;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--zid-background);
+            margin: 0;
+            padding: 0;
+            color: var(--zid-text);
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zid-border);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--zid-purple);
+        }
+
+        .search-bar-container {
+            background-color: var(--zid-card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--zid-border);
+            border-radius: 4px;
+            font-size: 1rem;
+            text-align: right;
+        }
+
+        .search-button {
+            background-color: var(--zid-light-purple);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* --- Analytics Dashboard Style --- */
+        .analytics-window {
+            background-color: var(--zid-card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-top: 20px; /* Placed below the search bar */
+            border: 1px solid var(--zid-border);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .metric-card {
+            padding: 15px;
+            border-right: 1px solid var(--zid-border);
+        }
+
+        .metric-card:last-child {
+            border-right: none;
+        }
+
+        .metric-title {
+            font-size: 1rem;
+            color: var(--zid-light-text);
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--zid-purple);
+        }
+
+        .metric-value.in-progress { color: var(--zid-yellow); }
+        .metric-value.ready-to-ship { color: var(--zid-green); }
+        .metric-value.completed { color: var(--zid-purple); }
+        .metric-value.canceled { color: var(--zid-red); }
+
+        .full-analytics-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--zid-light-purple);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* --- Table Mockup Style --- */
+        .table-mockup {
+            background-color: var(--zid-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr 1fr 1fr 1fr 1fr;
+            padding: 15px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--zid-border);
+            color: var(--zid-light-text);
+            font-size: 0.9rem;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr 1fr 1fr 1fr 1fr;
+            padding: 15px;
+            border-bottom: 1px solid var(--zid-border);
+            align-items: center;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-tag {
+            background-color: #fce4ec;
+            color: #d81b60;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            width: fit-content;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>الشحنات</h1>
+            <button style="background-color: var(--zid-purple); color: #fff; padding: 8px 15px; border: none; border-radius: 4px; font-weight: 700;">سجل العمليات</button>
+        </div>
+
+        <!-- Search Bar Section -->
+        <div class="search-bar-container">
+            <div class="search-bar">
+                <button class="search-button" style="background-color: #fff; color: var(--zid-light-text); border: 1px solid var(--zid-border);"><i class="fas fa-filter"></i></button>
+                <button class="search-button" style="background-color: #fff; color: var(--zid-light-text); border: 1px solid var(--zid-border);"><i class="fas fa-sort"></i></button>
+                <input type="text" class="search-input" placeholder="بحث">
+            </div>
+        </div>
+
+        <!-- Analytics Dashboard Window (New Feature) -->
+        <div class="analytics-window">
+            <div class="analytics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">قيد التنفيذ (In Progress)</div>
+                    <div class="metric-value in-progress">89</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">جاهز للشحن (Ready To Ship)</div>
+                    <div class="metric-value ready-to-ship">102</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">مكتمل (Completed)</div>
+                    <div class="metric-value completed">341</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">ملغي (Canceled)</div>
+                    <div class="metric-value canceled">8</div>
+                </div>
+            </div>
+            <a href="#" class="full-analytics-link">عرض لوحة التحليلات الكاملة (Full Analytics Dashboard)</a>
+        </div>
+
+        <!-- Table Mockup -->
+        <div class="table-mockup">
+            <div class="table-header">
+                <div><input type="checkbox"></div>
+                <div>تاريخ التحديث</div>
+                <div>حالة الشحنة</div>
+                <div>شركة الشحن</div>
+                <div>عدد الصناديق</div>
+                <div>تكلفة الشحن</div>
+                <div>رقم الطلب</div>
+            </div>
+            <!-- Example Row 1 -->
+            <div class="table-row">
+                <div><input type="checkbox"></div>
+                <div>2025-11-05</div>
+                <div><span class="status-tag">منشأة</span></div>
+                <div>Aramex</div>
+                <div>1</div>
+                <div>26.45 ﷼</div>
+                <div>reverse-47403741</div>
+            </div>
+            <!-- Example Row 2 -->
+            <div class="table-row">
+                <div><input type="checkbox"></div>
+                <div>2025-11-05</div>
+                <div><span class="status-tag">منشأة</span></div>
+                <div>DHL</div>
+                <div>1</div>
+                <div>26.45 ﷼</div>
+                <div>reverse-48890901</div>
+            </div>
+            <!-- Example Row 3 -->
+            <div class="table-row">
+                <div><input type="checkbox"></div>
+                <div>2023-04-17</div>
+                <div><span class="status-tag" style="background-color: #e8f5e9; color: var(--zid-green);">تم التوصيل</span></div>
+                <div>Aramex</div>
+                <div>1</div>
+                <div>24.15 ﷼</div>
+                <div>22503307</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
